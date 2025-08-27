@@ -1,0 +1,204 @@
+/* style.css
+   Multi-page portfolio shared stylesheet
+   Features:
+   - Dark modern theme
+   - Hero animations (typing + clip reveal)
+   - Scroll reveal and parallax
+   - Page transitions
+   - Animated project cards, filters & modal
+   - Responsive layout
+*/
+
+/* ---------- Theme variables ---------- */
+:root{
+  --bg-1: #071022;
+  --bg-2: #08162a;
+  --muted: #9fb1c6;
+  --text: #e6f0f8;
+  --accent: #00d1f0;
+  --accent-2:#7af0d1;
+  --card-glow: rgba(0,209,240,0.08);
+  --glass: rgba(255,255,255,0.02);
+  --radius: 16px;
+  --max-width:1200px;
+  --shadow: 0 30px 80px rgba(2,6,23,0.6);
+}
+
+/* ---------- Base reset ---------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1000px 500px at 10% 10%, rgba(122,240,209,0.02), transparent 6%), linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  color:var(--text);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  transition:opacity .6s ease;
+  opacity:0; /* page transition: becomes 1 on load via JS */
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- Utility / Container ---------- */
+.container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.kv{display:flex;gap:8px;align-items:center}
+
+/* ---------- Header / Nav ---------- */
+header{
+  position:fixed;left:0;right:0;top:0;z-index:2400;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(6,10,18,0.6), rgba(6,10,18,0.35));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--accent)}
+.brand small{display:block;color:var(--text);font-weight:700;font-size:13px;margin-top:-2px}
+.nav-links{display:flex;gap:12px;align-items:center}
+.nav-links a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--text);transition:all .18s}
+.nav-links a:hover{transform:translateY(-4px); color:#022;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022;padding:9px 14px;border-radius:12px;font-weight:800}
+.hamburger{display:none;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;border-radius:2px}
+
+/* ---------- Page transition helper ---------- */
+.fade-in {opacity:0;transform:translateY(6px);transition:opacity .6s ease, transform .6s ease}
+.fade-in.show{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:92vh;padding-top:100px;display:flex;align-items:center;position:relative;overflow:hidden;
+  background-image: radial-gradient(circle at 20% 30%, rgba(0,209,240,0.03), transparent 6%), radial-gradient(circle at 90% 80%, rgba(122,240,209,0.03), transparent 4%);
+}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center; width:100%}
+.hero-left h1{font-size:46px;line-height:1.02;margin-bottom:12px;letter-spacing:-0.6px}
+.hero-left h1 .accent{color:var(--accent);text-shadow:0 10px 50px rgba(0,209,240,0.06)}
+.hero-left p.lead{color:var(--muted);max-width:820px;font-size:16px;margin-bottom:18px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:30px;background:rgba(255,255,255,0.03);
+  color:var(--text);font-weight:700;border:1px solid rgba(255,255,255,0.02);text-decoration:none;transition:all .18s;
+}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022;border:0;box-shadow:0 16px 40px rgba(0,209,240,0.08)}
+.btn:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(2,6,23,0.5)}
+
+/* profile card */
+.profile-card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,0.02);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:12px}
+.pf-photo{width:160px;height:160px;border-radius:50%;overflow:hidden;border:4px solid rgba(0,209,240,0.12);background:linear-gradient(180deg,#02101a,#071428);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(2,6,23,0.6)}
+.pf-photo img{width:100%;height:100%;object-fit:cover}
+.pf-name{font-weight:800;font-size:18px}
+.pf-role{color:var(--muted);font-size:13px}
+.socials{display:flex;gap:10px;margin-top:6px}
+
+/* ---------- Fancy hero masking / clip reveal ---------- */
+.clip-reveal{
+  display:inline-block;
+  position:relative;
+  overflow:hidden;
+}
+.clip-reveal::after{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;right:0;
+  background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  transform:translateX(-100%);
+  transition:transform .9s cubic-bezier(.2,.9,.2,1);
+}
+.clip-reveal.revealed::after{transform:translateX(0)}
+
+/* typing bar */
+.typing{
+  display:inline-block;border-right:2px solid rgba(255,255,255,0.08);padding-right:8px;
+  white-space:nowrap;overflow:hidden;
+}
+
+/* ---------- Sections ---------- */
+section.page{padding:64px 0}
+.section-title{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+.section-title h3{font-size:20px;margin:0}
+.section-title p{color:var(--muted);margin:0;font-size:13px}
+
+/* ---------- Cards / Grid ---------- */
+.card{background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+
+/* ---------- About & Timeline ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.timeline .item{display:flex;gap:12px;align-items:flex-start}
+.timeline .dot{width:12px;height:12px;background:var(--accent);border-radius:50%;margin-top:6px}
+
+/* ---------- Skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.skill{display:flex;flex-direction:column;gap:10px;border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.02)}
+.progress{height:12px;background:rgba(255,255,255,0.03);border-radius:12px;overflow:hidden}
+.progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+
+/* ---------- Projects ---------- */
+.projects-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.02);font-weight:700}
+.chip.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.project-card{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;transition:transform .28s cubic-bezier(.2,.9,.2,1),box-shadow .28s;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+.project-card:hover{transform:translateY(-12px) rotate(-0.2deg);box-shadow:0 40px 90px rgba(2,6,23,0.6)}
+.project-thumb{height:150px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(0,209,240,0.04), rgba(122,240,209,0.02));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.14);font-weight:800}
+
+/* small buttons inside project */
+.small-btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;font-weight:700;cursor:pointer}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:start}
+.form-control{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.form-control input, .form-control textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);background:transparent;color:var(--text);outline:none}
+.form-actions{display:flex;gap:12px;align-items:center}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:3000}
+.modal.open{display:flex}
+.modal-card{width:min(980px,96%);border-radius:12px;padding:18px;background:linear-gradient(180deg,#071022,#0e1724);border:1px solid rgba(255,255,255,0.03)}
+.modal-close{position:absolute;top:18px;right:18px;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer}
+
+/* ---------- Parallax layers (simple, for hero) ---------- */
+.parallax-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.parallax-layer{position:absolute;will-change:transform;opacity:0.6}
+.pl-1{left:-10%;top:-10%;width:420px;height:420px;background:radial-gradient(circle at 30% 30%, rgba(0,209,240,0.08), transparent 40%);filter:blur(40px)}
+.pl-2{right:-20%;bottom:-10%;width:300px;height:300px;background:radial-gradient(circle at 70% 70%, rgba(122,240,209,0.06), transparent 40%);filter:blur(30px)}
+
+/* ---------- Animations / Scroll reveals ---------- */
+.section-animate{opacity:0;transform:translateY(30px);transition:opacity .9s ease, transform .9s ease}
+.section-animate.visible{opacity:1;transform:none}
+@keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- Typing animation styles ---------- */
+.typing-word{display:inline-block}
+.typing-cursor{display:inline-block;width:2px;height:1.2em;background:var(--text);margin-left:6px;vertical-align:baseline;opacity:0.9;animation:blink .9s steps(2, start) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- Footer ---------- */
+footer{padding:36px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr 340px}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:780px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .hero-grid{grid-template-columns:1fr}
+  .pf-photo{width:120px;height:120px}
+  .brand small{display:none}
+  .hero-left h1{font-size:32px}
+}
+@media (max-width:420px){
+  .hero-left h1{font-size:28px}
+  .skills-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+}
+
+/* ---------- small utilities ---------- */
+.badge{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700}
+.hidden{display:none}

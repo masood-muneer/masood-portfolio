@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skills — Masood Muneer</title>
+  <meta name="description" content="Skills and tools">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/2d323a629b.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand"><div>Masood</div><small>Muneer</small></div>
+      <nav>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html" class="cta">Contact</a>
+          <a href="assets/resume.pdf" class="btn" target="_blank"><i class="fas fa-file-pdf"></i> Resume</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="skillsMain">
+    <div class="container">
+      <div class="section-title"><h3>Skills</h3><p class="muted">Languages, tools and platforms I use</p></div>
+
+      <div class="skills-grid section-animate">
+        <div class="skill card">
+          <div class="skill-head"><div>Linux Administration</div><div class="muted">92%</div></div>
+          <div class="progress"><span style="width:92%"></span></div>
+          <div class="muted" style="font-size:13px">System provisioning, shell scripting, monitoring and automation.</div>
+        </div>
+
+        <div class="skill card">
+          <div class="skill-head"><div>Docker & Containers</div><div class="muted">86%</div></div>
+          <div class="progress"><span style="width:86%"></span></div>
+          <div class="muted" style="font-size:13px">Compose stacks, containerize apps, manage volumes & networks.</div>
+        </div>
+
+        <div class="skill card">
+          <div class="skill-head"><div>C++</div><div class="muted">80%</div></div>
+          <div class="progress"><span style="width:80%"></span></div>
+          <div class="muted" style="font-size:13px">Algorithmic thinking, systems programming basics, data structures.</div>
+        </div>
+
+        <div class="skill card">
+          <div class="skill-head"><div>Python</div><div class="muted">78%</div></div>
+          <div class="progress"><span style="width:78%"></span></div>
+          <div class="muted" style="font-size:13px">Automation, small web apps (Flask), scripts for monitoring/ops.</div>
+        </div>
+
+        <div class="skill card">
+          <div class="skill-head"><div>Networking</div><div class="muted">72%</div></div>
+          <div class="progress"><span style="width:72%"></span></div>
+          <div class="muted" style="font-size:13px">TCP/IP, routing, subnetting, diagnostics.</div>
+        </div>
+
+        <div class="skill card">
+          <div class="skill-head"><div>SIEM / Monitoring</div><div class="muted">70%</div></div>
+          <div class="progress"><span style="width:70%"></span></div>
+          <div class="muted" style="font-size:13px">ELK basics, dashboards & alerting configuration.</div>
+        </div>
+      </div>
+
+      <div style="height:18px"></div>
+      <div class="card section-animate">
+        <h4>Tooling & Platforms</h4>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <div class="badge">Linux</div>
+          <div class="badge">Docker</div>
+          <div class="badge">Elasticsearch</div>
+          <div class="badge">Grafana</div>
+          <div class="badge">Git</div>
+          <div class="badge">Bash</div>
+          <div class="badge">Python</div>
+          <div class="badge">C++</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="container muted center">© <span id="yearSkills"></span> • Masood Muneer</div></footer>
+
+  <script src="js/app.js"></script>
+  <script>document.getElementById('yearSkills').textContent = new Date().getFullYear();</script>
+</body>
+</html>

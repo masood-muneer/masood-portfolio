@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Masood Muneer — Portfolio</title>
+  <meta name="description" content="Portfolio of Masood Muneer — Cybersecurity & System Administration, C++, Python, HTML developer.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/2d323a629b.js" crossorigin="anonymous"></script>
+
+  <style>
+  /* ========================================================================
+     GLOBAL / THEMES
+     ========================================================================== */
+  :root{
+    --bg-1: #071028;
+    --bg-2: #081228;
+    --card: rgba(255,255,255,0.03);
+    --glass: rgba(255,255,255,0.04);
+    --muted: #9fb6c4;
+    --accent: #00e0ff;
+    --accent-2: #6cf2d8;
+    --accent-3: #7c4dff;
+    --text: #e9f2f8;
+    --radius: 14px;
+    --maxw: 1200px;
+    --glass-border: rgba(255,255,255,0.04);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,77,255,0.06), transparent 5%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(0,224,255,0.03), transparent 5%),
+                linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+
+  /* ========================================================================
+     NAVBAR
+     ========================================================================== */
+  header{position:fixed;left:0;right:0;top:0;z-index:200;background:linear-gradient(180deg, rgba(6,11,20,0.6), rgba(6,11,20,0.35));backdrop-filter: blur(6px);border-bottom:1px solid var(--glass-border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--accent)}
+  .brand .logo-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#022;font-size:18px;font-weight:800}
+  .brand small{display:block;font-size:12px;color:var(--text);font-weight:700;margin-top:-6px}
+  nav .links{display:flex;gap:16px;align-items:center}
+  .links a{padding:8px 12px;border-radius:10px;color:var(--text);font-weight:600;transition:all .18s}
+  .links a:hover{transform:translateY(-3px);color:var(--accent)}
+  .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022;padding:8px 14px;border-radius:10px;font-weight:800;box-shadow:0 8px 30px rgba(0,224,255,0.08)}
+
+  .hamburger{display:none;cursor:pointer}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:4px 0;border-radius:2px}
+
+  /* ========================================================================
+     HERO - Big, animated & interactive
+     ========================================================================== */
+  .hero{min-height:92vh;padding-top:90px;display:flex;align-items:center;position:relative;overflow:hidden}
+  /* animated floating shapes */
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.12;transform:translate3d(0,0,0)}
+  .orb.o1{width:420px;height:420px;left:-120px;top:-60px;background:linear-gradient(180deg,var(--accent),var(--accent-2));animation:orbMove 18s linear infinite}
+  .orb.o2{width:300px;height:300px;right:-120px;bottom:-80px;background:linear-gradient(180deg,var(--accent-3),#3b82f6);animation:orbMove 21s linear infinite}
+  @keyframes orbMove{0%{transform:translateY(0)}50%{transform:translateY(24px)}100%{transform:translateY(0)}}
+
+  .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center;width:100%;max-width:var(--maxw);margin:0 auto;padding:20px}
+  .hero-left{padding:10px}
+  .hero-left h1{font-size:44px;line-height:1.02;margin:0 0 12px}
+  .hero-left h1 .accent{color:var(--accent);text-shadow:0 6px 24px rgba(0,224,255,0.08)}
+  .hero-left h2{font-size:18px;font-weight:500;margin:0 0 18px;color:var(--muted)}
+  .lead{color:var(--muted);max-width:780px;font-size:16px;margin-bottom:18px}
+
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{padding:12px 18px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:700;transition:all .18s}
+  .btn i{opacity:0.95}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#05272a;border:0;box-shadow:0 12px 40px rgba(0,224,255,0.09)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+  .btn:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(2,6,23,0.6)}
+
+  /* profile card on right */
+  .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:20px;border:1px solid var(--glass-border);box-shadow:0 10px 40px rgba(0,0,0,0.45)}
+  .pf-photo{width:150px;height:150px;border-radius:20px;overflow:hidden;border:4px solid rgba(255,255,255,0.03);margin:0 auto}
+  .pf-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .pf-name{text-align:center;font-weight:800;font-size:18px;margin-top:12px}
+  .pf-role{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+  .pf-meta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px;color:var(--muted);font-size:13px}
+  .socials{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .socials a{padding:8px;border-radius:10px;background:rgba(255,255,255,0.02);display:inline-flex;align-items:center;justify-content:center;color:var(--text)}
+
+  /* subtle text reveal animations */
+  .fade-in{opacity:0;transform:translateY(12px);animation:fadeIn .9s ease forwards}
+  .fade-in.delay{animation-delay:.15s}
+  .fade-in.delay-2{animation-delay:.34s}
+  @keyframes fadeIn{to{opacity:1;transform:none}}
+
+  /* floating profile pic */
+  .pf-portrait{width:150px;height:150px;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(2,6,23,0.6);border:3px solid rgba(255,255,255,0.03);transform-origin:center;animation:float 5s ease-in-out infinite}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+  /* ========================================================================
+     SECTION BASE
+     ========================================================================== */
+  section.page{padding:72px 0}
+  .section-title{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .section-title h3{margin:0;font-size:20px}
+  .section-title p{margin:0;color:var(--muted);font-size:13px}
+
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:14px;border:1px solid var(--glass-border)}
+  .muted{color:var(--muted)}
+
+  /* ========================================================================
+     ABOUT / STATS
+     ========================================================================== */
+  .about-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+  .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .fact{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:10px;font-weight:700;color:var(--accent)}
+
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .stat{flex:1 1 140px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));text-align:center}
+  .stat strong{display:block;font-size:22px}
+  .stat span{display:block;font-size:13px;color:var(--muted)}
+
+  /* ========================================================================
+     TIMELINE (EDUCATION & EXPERIENCE)
+     ========================================================================== */
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .timeline .item{display:flex;gap:12px;align-items:flex-start;padding:8px 6px;border-radius:10px}
+  .timeline .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:8px}
+  .timeline .meta{color:var(--muted);font-size:13px}
+
+  /* ========================================================================
+     SKILLS
+     ========================================================================== */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .skill{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.02)}
+  .skill .name{font-weight:700}
+  .skill .bar{flex:1;height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+  .skill .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+  /* ========================================================================
+     PROJECTS - Big grid + hover effects
+     ========================================================================== */
+  .projects-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);font-weight:700;cursor:pointer}
+  .chip.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#022}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+
+  .project-card{border-radius:12px;padding:12px;height:100%;display:flex;flex-direction:column;gap:12px;transition:transform .18s,box-shadow .18s;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid var(--glass-border);cursor:default}
+  .project-card:hover{transform:translateY(-8px);box-shadow:0 28px 80px rgba(2,6,23,0.6)}
+  .project-thumb{height:140px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg, rgba(0,0,0,0.12), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center}
+  .project-thumb img{width:100%;height:100%;object-fit:cover}
+  .project-title{font-weight:800}
+  .project-desc{color:var(--muted);font-size:13px}
+  .project-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .project-tags span{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+  .project-actions{display:flex;gap:8px;margin-top:auto}
+  .small-btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;font-weight:800;cursor:pointer}
+
+  /* ========================================================================
+     TESTIMONIALS
+     ========================================================================== */
+  .testimonials{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .testimonial{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid var(--glass-border)}
+  .testimonial .who{font-weight:700;margin-bottom:8px}
+  .testimonial .what{color:var(--muted);font-size:14px}
+
+  /* ========================================================================
+     BLOG PREVIEW (placeholder)
+     ========================================================================== */
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .post{border-radius:12px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border)}
+  .post h4{margin:0 0 8px}
+
+  /* ========================================================================
+     CONTACT FORM
+     ========================================================================== */
+  .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+  .form-control{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  label{font-size:13px;color:var(--muted)}
+  input[type="text"],input[type="email"],textarea,select{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--text);outline:none}
+  textarea{min-height:140px;resize:vertical}
+  .form-actions{display:flex;gap:12px;align-items:center}
+
+  /* ========================================================================
+     FOOTER
+     ========================================================================== */
+  footer{padding:30px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02)}
+
+  /* ========================================================================
+     MODAL
+     ========================================================================== */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:2200;padding:20px}
+  .modal.open{display:flex}
+  .modal-card{width:min(980px,96%);border-radius:14px;padding:18px;background:linear-gradient(180deg,#071022,#0e1724);border:1px solid rgba(255,255,255,0.03)}
+  .modal-close{position:absolute;top:20px;right:20px;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer}
+
+  /* ========================================================================
+     RESPONSIVE
+     ========================================================================== */
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr 340px;gap:18px}
+    .about-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .pf-photo{width:120px;height:120px}
+  }
+  @media (max-width:780px){
+    .links{display:none}
+    .hamburger{display:block}
+    .hero-grid{grid-template-columns:1fr}
+    .profile-card{order:2}
+    .hero-left{order:1}
+    .pf-portrait{width:130px;height:130px}
+    .brand small{display:none}
+  }
+  @media (max-width:420px){
+    .hero-left h1{font-size:28px}
+    .pf-portrait{width:110px;height:110px}
+  }
+
+  /* tiny util */
+  .hidden{display:none}
+  </style>
+</head>
+<body>
+  <!-- ORBS / decorative -->
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container nav" role="banner">
+      <div class="brand" role="link" aria-label="Homepage">
+        <div class="logo-icon" aria-hidden="true">MM</div>
+        <div>
+          Masood <small>Muneer</small>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main Navigation">
+        <div class="links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact" class="cta">Contact</a>
+        </div>
+
+        <div class="hamburger" id="hamburger" aria-hidden="true" tabindex="0" role="button" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero" role="main">
+    <div class="hero-grid container" aria-label="Introduction">
+      <div class="hero-left">
+        <h1 class="fade-in">Hi, I’m <span class="accent">Masood Muneer</span></h1>
+        <h2 class="fade-in delay">C++, HTML & Python Developer — Cybersecurity & System Administration</h2>
+        <p class="lead fade-in delay-2">Computer Science graduate with hands-on experience in system administration, virtualization, containerization, and small-to-medium SIEM/monitoring deployments. I build secure systems, automate repetitive tasks, and enjoy turning complex problems into reliable solutions.</p>
+
+        <div class="hero-actions fade-in delay-2" role="group" aria-label="Primary actions">
+          <a class="btn primary" href="#projects"><i class="fas fa-code"></i> View Projects</a>
+          <a class="btn ghost" href="https://github.com/masood-muneer" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+          <a class="btn ghost" href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+          <a class="btn ghost" href="resume.pdf.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Resume</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px" class="fade-in delay-2">
+          <strong>Headline:</strong> C++, HTML & Python Developer — Cybersecurity & System Administration
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile card">
+        <div class="pf-photo pf-portrait" aria-hidden="true">
+          <!-- Replace with your photo at images/profile.jpg -->
+          <img src="masood.jpg.jpg" alt="Masood Muneer — Profile photo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%230a1220%22/><text x=%2275%22 y=%2278%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%2300e0ff%22 font-family=%22Poppins%22>MM</text></svg>'">
+        </div>
+
+        <div class="pf-name">Masood Muneer</div>
+        <div class="pf-role">Cybersecurity & System Administrator</div>
+
+        <div class="pf-meta">
+          <div><strong>Email</strong><div class="muted" style="font-size:13px">masoodmuneer0@gmail.com</div></div>
+          <div><strong>Location</strong><div class="muted" style="font-size:13px">Rawalpindi, Pakistan</div></div>
+        </div>
+
+        <div class="socials" aria-label="Social links">
+          <a href="https://github.com/masood-muneer" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/muhammad-masood-855810361/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:masoodmuneer0@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+923097703013" aria-label="Phone"><i class="fas fa-phone"></i></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about" class="page" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="aboutTitle">About Me</h3>
+        <p class="muted">Short bio, values and quick facts</p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <div class="card">
+            <p>I'm <strong>Masood Muneer</strong>, a Computer Science graduate from <strong>Sir Syed CASE Institute of Technology</strong> with a grounding in system administration and cybersecurity practices. I enjoy automating systems, securing small to medium infrastructures, and building tools to improve reliability and visibility.</p>
+
+            <div class="facts" aria-hidden="true">
+              <div class="fact">C++</div>
+              <div class="fact">Python</div>
+              <div class="fact">Docker</div>
+              <div class="fact">Linux</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <a class="btn primary" href="resume.pdf.pdf" target="_blank" rel="noopener"><i class="fas fa-download"></i> Download Resume</a>
+              <a class="btn ghost" style="margin-left:8px" href="#contact"><i class="fas fa-briefcase"></i> Hire Me</a>
+            </div>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card">
+            <div class="section-title" style="margin-bottom:10px">
+              <h3>Quick Stats</h3>
+              <p class="muted">Numbers that illustrate my work</p>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><strong>37+</strong><span>GitHub Repos</span></div>
+              <div class="stat"><strong>5+</strong><span>Major Projects</span></div>
+              <div class="stat"><strong>Years</strong><span>Learning & Building</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4 style="margin:0">Education</h4>
+            <div class="muted" style="font-size:13px;margin-top:6px">Sir Syed CASE Institute of Technology — Bachelor's in Computer Science</div>
+
+            <div style="height:12px"></div>
+            <div class="timeline">
+              <div class="item">
+                <div class="dot" aria-hidden="true"></div>
+                <div>
+                  <div style="font-weight:700">Bachelor’s in Computer Science</div>
+                  <div class="meta muted">Sir Syed CASE Institute of Technology</div>
+                </div>
+              </div>
+
+              <div class="item">
+                <div class="dot" aria-hidden="true"></div>
+                <div>
+                  <div style="font-weight:700">Master's Coursework</div>
+                  <div class="meta muted">Foundation University Islamabad</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+            <div style="font-size:13px;color:var(--muted)">Certifications: None (update if you have CEH, Cisco, etc.)</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="page" aria-labelledby="eduTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="eduTitle">Education</h3>
+        <p class="muted">Academic background</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <div style="flex:1 1 380px">
+            <h4 style="margin:0">Bachelor’s in Computer Science</h4>
+            <div class="muted" style="font-size:13px">Sir Syed CASE Institute of Technology</div>
+            <p class="muted" style="margin-top:10px">Coursework included data structures, operating systems, networks, and software engineering. Projects focused on system-level programming and small-scale devops deployments.</p>
+          </div>
+
+          <div style="flex:1 1 320px">
+            <h4 style="margin:0">Master's Coursework</h4>
+            <div class="muted" style="font-size:13px">Foundation University Islamabad</div>
+            <p class="muted" style="margin-top:10px">Advanced topics in algorithms, distributed systems, and security-related modules.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="page" aria-labelledby="expTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="expTitle">Experience</h3>
+        <p class="muted">Professional roles and responsibilities</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1 1 420px">
+            <h4 style="margin:0">System Administrator — Freelance / Projects</h4>
+            <div class="muted" style="font-size:13px">Key responsibilities</div>
+            <ul style="color:var(--muted);margin-top:8px">
+              <li>Provisioning and hardening servers (Linux & Windows)</li>
+              <li>Containerization using Docker and Compose</li>
+              <li>Automation scripting with Python and Bash</li>
+              <li>SIEM / logging integrations and alerting</li>
+            </ul>
+          </div>
+
+          <div style="flex:1 1 300px">
+            <h4 style="margin:0">Cybersecurity Projects</h4>
+            <div class="muted" style="font-size:13px">Selected highlights</div>
+            <ul style="color:var(--muted);margin-top:8px">
+              <li>ELK-based logging and visualization for small infra</li>
+              <li>Automated audits for configuration drift</li>
+              <li>Setup monitoring dashboards and alerting rules</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="page" aria-labelledby="skillsTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="skillsTitle">Skills</h3>
+        <p class="muted">Tools, languages and technologies</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill card">
+          <div style="display:flex;flex-direction:column;gap:8px;width:100%">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="name">Linux Administration</div><div class="muted">92%</div>
+            </div>
+            <div class="bar"><span style="width:92%"></span></div>
+          </div>
+        </div>
+
+        <div class="skill card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between"><div class="name">Docker & Containers</div><div class="muted">86%</div></div>
+            <div class="bar"><span style="width:86%"></span></div>
+          </div>
+        </div>
+
+        <div class="skill card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between"><div class="name">C++</div><div class="muted">80%</div></div>
+            <div class="bar"><span style="width:80%"></span></div>
+          </div>
+        </div>
+
+        <div class="skill card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between"><div class="name">Python</div><div class="muted">78%</div></div>
+            <div class="bar"><span style="width:78%"></span></div>
+          </div>
+        </div>
+
+        <div class="skill card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between"><div class="name">Networking</div><div class="muted">72%</div></div>
+            <div class="bar"><span style="width:72%"></span></div>
+          </div>
+        </div>
+
+        <div class="skill card">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between"><div class="name">SIEM / Monitoring</div><div class="muted">70%</div></div>
+            <div class="bar"><span style="width:70%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="page" aria-labelledby="projectsTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="projectsTitle">Projects</h3>
+        <p class="muted">A selection of projects with descriptions and links</p>
+      </div>
+
+      <div class="projects-controls">
+        <div class="filter" id="filterBar" role="toolbar" aria-label="Project filters">
+          <div class="chip active" data-filter="all">All</div>
+          <div class="chip" data-filter="web">Web</div>
+          <div class="chip" data-filter="sysadmin">SysAdmin</div>
+          <div class="chip" data-filter="security">Security</div>
+          <div class="chip" data-filter="devops">DevOps</div>
+          <div class="chip" data-filter="cpp">C++</div>
+          <div class="chip" data-filter="python">Python</div>
+        </div>
+
+        <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+          <div class="muted" style="font-size:13px">Sort:</div>
+          <select id="sortProjects" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px;color:var(--text)">
+            <option value="new">Newest</option>
+            <option value="popular">Most popular</option>
+            <option value="alpha">A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid" aria-live="polite">
+        <!-- 40 example project cards (shortened descriptions) -->
+        <!-- Replace hrefs with your repo links or live demos -->
+        <!-- 1 -->
+        <article class="project-card" data-type="web devops python" data-name="Hospital Patient Management">
+          <div class="project-thumb"><img loading="lazy" src="images/hospital.jpg" alt="Hospital project" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Hospital Thumb</text></svg>'"></div>
+          <div class="project-title">Hospital Patient Management</div>
+          <div class="project-desc">Web app for patient records, appointments and admin scheduling—deployed with Docker Compose.</div>
+          <div class="project-tags"><span>Python</span><span>Docker</span><span>Web</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Hospital Patient Management" data-desc="Patient management system with auth, patient records and scheduling." data-link="https://github.com/masood-muneer/demo-project">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/demo-project" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="project-card" data-type="cpp" data-name="C Calculator">
+          <div class="project-thumb"><img loading="lazy" src="images/calc.jpg" alt="C calculator" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>C Calc</text></svg>'"></div>
+          <div class="project-title">C Calculator</div>
+          <div class="project-desc">Simple CLI calculator using C for learning pointers and memory.</div>
+          <div class="project-tags"><span>C</span><span>CLI</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="C Calculator" data-desc="Command-line calculator in C." data-link="https://github.com/masood-muneer/c-calculator">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/c-calculator" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="project-card" data-type="web" data-name="E-commerce Demo">
+          <div class="project-thumb"><img loading="lazy" src="images/ecom.jpg" alt="E-commerce demo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Ecom</text></svg>'"></div>
+          <div class="project-title">E-commerce Demo</div>
+          <div class="project-desc">Responsive frontend demo store to practice layout & UX.</div>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="E-commerce Demo" data-desc="Frontend demo store with a shopping cart." data-link="https://github.com/masood-muneer/demo-case">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/demo-case" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="project-card" data-type="security sysadmin devops" data-name="SIEM Deployment">
+          <div class="project-thumb"><img loading="lazy" src="images/siem.jpg" alt="SIEM" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>SIEM</text></svg>'"></div>
+          <div class="project-title">SIEM Deployment</div>
+          <div class="project-desc">Central logging with ELK stack, dashboards and alerts for small infra.</div>
+          <div class="project-tags"><span>ELK</span><span>Security</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="SIEM Deployment" data-desc="ELK-based logging & dashboards." data-link="https://github.com/masood-muneer/siem-demo">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/siem-demo" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="project-card" data-type="python web" data-name="Automated Backup Script">
+          <div class="project-thumb"><img loading="lazy" src="images/backup.jpg" alt="Backup" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Backup</text></svg>'"></div>
+          <div class="project-title">Automated Backup Script</div>
+          <div class="project-desc">Python script to rotate backups and push to remote storage (rsync). </div>
+          <div class="project-tags"><span>Python</span><span>Scripting</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Automated Backup Script" data-desc="Automates periodic backups and rotation." data-link="https://github.com/masood-muneer/backup-script">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/backup-script" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="project-card" data-type="cpp game" data-name="Mini Game - Fruit Cutter">
+          <div class="project-thumb"><img loading="lazy" src="images/game.jpg" alt="Fruit cutter" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Game</text></svg>'"></div>
+          <div class="project-title">Mini Game — Fruit Cutter</div>
+          <div class="project-desc">Practice in game loops & rendering, compiled for web demo (emscripten).</div>
+          <div class="project-tags"><span>Game</span><span>C++</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Fruit Cutter" data-desc="Simple canvas game." data-link="https://github.com/masood-muneer/fruit-cutter">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/fruit-cutter" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="project-card" data-type="web" data-name="Portfolio Template">
+          <div class="project-thumb"><img loading="lazy" src="images/portfolio.jpg" alt="Portfolio template" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Portfolio</text></svg>'"></div>
+          <div class="project-title">Portfolio Template</div>
+          <div class="project-desc">A clean, modern portfolio template used as a base for this site.</div>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Portfolio Template" data-desc="Modern HTML/CSS template." data-link="https://github.com/masood-muneer/portfolio-template">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/portfolio-template" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="project-card" data-type="devops sysadmin" data-name="Docker Containers Lab">
+          <div class="project-thumb"><img loading="lazy" src="images/docker.jpg" alt="Docker lab" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Docker</text></svg>'"></div>
+          <div class="project-title">Docker Containers Lab</div>
+          <div class="project-desc">Hands-on lab for containerizing apps and multi-container networking.</div>
+          <div class="project-tags"><span>Docker</span><span>Compose</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Docker Lab" data-desc="Containerization exercises." data-link="https://github.com/masood-muneer/docker-lab">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/docker-lab" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="project-card" data-type="web python" data-name="Appointment Booking System">
+          <div class="project-thumb"><img loading="lazy" src="images/booking.jpg" alt="Booking" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Booking</text></svg>'"></div>
+          <div class="project-title">Appointment Booking System</div>
+          <div class="project-desc">Flask demo for appointment scheduling with a simple admin panel.</div>
+          <div class="project-tags"><span>Flask</span><span>Web</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Booking System" data-desc="Flask-based booking demo." data-link="https://github.com/masood-muneer/booking-system">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/booking-system" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="project-card" data-type="python security" data-name="Port Scanner Tool">
+          <div class="project-thumb"><img loading="lazy" src="images/portscan.jpg" alt="Port scanner" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>PortScan</text></svg>'"></div>
+          <div class="project-title">Port Scanner Tool</div>
+          <div class="project-desc">Python port scanner for internal network scanning and learning sockets.</div>
+          <div class="project-tags"><span>Python</span><span>Security</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Port Scanner" data-desc="Basic Python port scanner." data-link="https://github.com/masood-muneer/port-scanner">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/port-scanner" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="project-card" data-type="web" data-name="Static Blog Theme">
+          <div class="project-thumb"><img loading="lazy" src="images/blog.jpg" alt="Blog" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Blog</text></svg>'"></div>
+          <div class="project-title">Static Blog Theme</div>
+          <div class="project-desc">Minimal static blog template with responsive typography.</div>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Static Blog Theme" data-desc="Minimal blog template." data-link="https://github.com/masood-muneer/static-blog">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/static-blog" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="project-card" data-type="devops" data-name="CI Pipeline Example">
+          <div class="project-thumb"><img loading="lazy" src="images/ci.jpg" alt="CI pipeline" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>CI</text></svg>'"></div>
+          <div class="project-title">CI Pipeline Example</div>
+          <div class="project-desc">GitHub Actions pipeline to build and test projects, and publish Docker images.</div>
+          <div class="project-tags"><span>CI</span><span>GitHub Actions</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="CI Pipeline" data-desc="Sample GitHub Actions pipeline." data-link="https://github.com/masood-muneer/ci-pipeline">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/ci-pipeline" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article class="project-card" data-type="web" data-name="SafarBuddy (Travel Page)">
+          <div class="project-thumb"><img loading="lazy" src="images/travel.jpg" alt="SafarBuddy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>SafarBuddy</text></svg>'"></div>
+          <div class="project-title">SafarBuddy (Travel Page)</div>
+          <div class="project-desc">Landing page for travel listings with booking CTA and hero sections.</div>
+          <div class="project-tags"><span>HTML</span><span>CSS</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="SafarBuddy" data-desc="Travel landing page demo." data-link="https://github.com/masood-muneer/safarbuddy">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/safarbuddy" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 14 -->
+        <article class="project-card" data-type="python devops" data-name="Monitoring Agent">
+          <div class="project-thumb"><img loading="lazy" src="images/monitor.jpg" alt="Monitoring agent" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Monitor</text></svg>'"></div>
+          <div class="project-title">Monitoring Agent</div>
+          <div class="project-desc">Lightweight Python agent collecting system stats and forwarding to a collector.</div>
+          <div class="project-tags"><span>Monitoring</span><span>Python</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Monitoring Agent" data-desc="Lightweight system stats collector." data-link="https://github.com/masood-muneer/monitor-agent">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/monitor-agent" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 15 -->
+        <article class="project-card" data-type="web security" data-name="Vulnerability Demo">
+          <div class="project-thumb"><img loading="lazy" src="images/vuln.jpg" alt="Vulnerability demo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Vuln</text></svg>'"></div>
+          <div class="project-title">Vulnerability Demo</div>
+          <div class="project-desc">Practice repo showing common web vulnerabilities and fixes (for learning).</div>
+          <div class="project-tags"><span>Security</span><span>Demo</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Vulnerability Demo" data-desc="Demonstration repository for vulnerabilities." data-link="https://github.com/masood-muneer/vuln-demo">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/vuln-demo" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 16 -->
+        <article class="project-card" data-type="web" data-name="Admin Dashboard">
+          <div class="project-thumb"><img loading="lazy" src="images/dashboard.jpg" alt="Admin dashboard" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Admin</text></svg>'"></div>
+          <div class="project-title">Admin Dashboard</div>
+          <div class="project-desc">Admin UI skeleton with components and charts.</div>
+          <div class="project-tags"><span>UI</span><span>Dashboard</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Admin Dashboard" data-desc="Admin-style dashboard skeleton." data-link="https://github.com/masood-muneer/admin-dashboard">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/admin-dashboard" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 17 -->
+        <article class="project-card" data-type="python" data-name="Log Parser">
+          <div class="project-thumb"><img loading="lazy" src="images/logs.jpg" alt="Log parser" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Logs</text></svg>'"></div>
+          <div class="project-title">Log Parser</div>
+          <div class="project-desc">Utilities to parse logs and extract metrics for triage.</div>
+          <div class="project-tags"><span>Python</span><span>Logs</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Log Parser" data-desc="Log parsing utilities in Python." data-link="https://github.com/masood-muneer/log-parser">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/log-parser" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 18 -->
+        <article class="project-card" data-type="web" data-name="Lab Tasks Collection">
+          <div class="project-thumb"><img loading="lazy" src="images/lab.jpg" alt="Lab tasks" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Lab</text></svg>'"></div>
+          <div class="project-title">Lab Tasks Collection</div>
+          <div class="project-desc">Coursework collection and experiments used as educational references.</div>
+          <div class="project-tags"><span>Education</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Lab Tasks Collection" data-desc="Coursework and labs." data-link="https://github.com/masood-muneer/Masood-lab-02">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/Masood-lab-02" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 19 -->
+        <article class="project-card" data-type="web python" data-name="Demo Case">
+          <div class="project-thumb"><img loading="lazy" src="images/demo.jpg" alt="Demo case" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Demo</text></svg>'"></div>
+          <div class="project-title">Demo Case</div>
+          <div class="project-desc">Small demo projects to learn various backend and frontend patterns.</div>
+          <div class="project-tags"><span>Demo</span><span>Learning</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Demo Case" data-desc="Various demo projects and exercises." data-link="https://github.com/masood-muneer/demo-case">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/demo-case" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 20 -->
+        <article class="project-card" data-type="web" data-name="NewRepo">
+          <div class="project-thumb"><img loading="lazy" src="images/newrepo.jpg" alt="NewRepo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>NewRepo</text></svg>'"></div>
+          <div class="project-title">NewRepo</div>
+          <div class="project-desc">Latest experiments and small tests — work-in-progress.</div>
+          <div class="project-tags"><span>Experimental</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="NewRepo" data-desc="Experimental prototypes." data-link="https://github.com/masood-muneer/NewRepo">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/NewRepo" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 21 -->
+        <article class="project-card" data-type="cpp" data-name="Memory Manager">
+          <div class="project-thumb"><img loading="lazy" src="images/memory.jpg" alt="Memory manager" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Memory</text></svg>'"></div>
+          <div class="project-title">Memory Manager</div>
+          <div class="project-desc">Educational memory allocator implemented in C++ for dynamic memory learning.</div>
+          <div class="project-tags"><span>C++</span><span>Systems</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Memory Manager" data-desc="Educational memory allocator." data-link="https://github.com/masood-muneer/memory-manager">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/memory-manager" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 22 -->
+        <article class="project-card" data-type="security" data-name="Password Auditor">
+          <div class="project-thumb"><img loading="lazy" src="images/password.jpg" alt="Password auditor" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Auditor</text></svg>'"></div>
+          <div class="project-title">Password Auditor</div>
+          <div class="project-desc">Detects weak passwords and recommends stronger policy (internal & ethics-aware use).</div>
+          <div class="project-tags"><span>Security</span><span>Tools</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Password Auditor" data-desc="Tool to detect weak passwords." data-link="https://github.com/masood-muneer/password-auditor">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/password-auditor" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 23 -->
+        <article class="project-card" data-type="web devops" data-name="Static Site Generator">
+          <div class="project-thumb"><img loading="lazy" src="images/staticgen.jpg" alt="Static site gen" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>StaticGen</text></svg>'"></div>
+          <div class="project-title">Static Site Generator</div>
+          <div class="project-desc">Tiny SSG to build static pages from markdown files.</div>
+          <div class="project-tags"><span>Static</span><span>Tools</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Static Site Generator" data-desc="Build static pages from markdown." data-link="https://github.com/masood-muneer/static-gen">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/static-gen" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 24 -->
+        <article class="project-card" data-type="python web" data-name="API Boilerplate">
+          <div class="project-thumb"><img loading="lazy" src="images/api.jpg" alt="API boilerplate" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>API</text></svg>'"></div>
+          <div class="project-title">API Boilerplate</div>
+          <div class="project-desc">Simple REST API boilerplate to prototype endpoints quickly.</div>
+          <div class="project-tags"><span>API</span><span>Python</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="API Boilerplate" data-desc="REST API scaffold." data-link="https://github.com/masood-muneer/api-boilerplate">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/api-boilerplate" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 25 -->
+        <article class="project-card" data-type="devops sysadmin" data-name="Monitoring Dashboard">
+          <div class="project-thumb"><img loading="lazy" src="images/grafana.jpg" alt="Monitoring dashboard" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Grafana</text></svg>'"></div>
+          <div class="project-title">Monitoring Dashboard</div>
+          <div class="project-desc">Kibana/Grafana dashboards to visualize server metrics and alerts.</div>
+          <div class="project-tags"><span>Grafana</span><span>Monitoring</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Monitoring Dashboard" data-desc="Visualization for server metrics." data-link="https://github.com/masood-muneer/monitor-dashboard">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/monitor-dashboard" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 26 -->
+        <article class="project-card" data-type="web" data-name="Form Validator Library">
+          <div class="project-thumb"><img loading="lazy" src="images/validator.jpg" alt="Form validator" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Validator</text></svg>'"></div>
+          <div class="project-title">Form Validator Library</div>
+          <div class="project-desc">Reusable JS validation utilities with friendly messages.</div>
+          <div class="project-tags"><span>JS</span><span>UX</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Form Validator" data-desc="Reusable validation utilities." data-link="https://github.com/masood-muneer/form-validator">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/form-validator" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 27 -->
+        <article class="project-card" data-type="web" data-name="Chatbot Demo">
+          <div class="project-thumb"><img loading="lazy" src="images/chatbot.jpg" alt="Chatbot" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Chatbot</text></svg>'"></div>
+          <div class="project-title">Chatbot Demo</div>
+          <div class="project-desc">Web chatbot using simple rules-based engine for FAQs.</div>
+          <div class="project-tags"><span>Chatbot</span><span>Demo</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Chatbot Demo" data-desc="Rules-based chatbot demo." data-link="https://github.com/masood-muneer/chatbot-demo">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/chatbot-demo" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 28 -->
+        <article class="project-card" data-type="web" data-name="Task Manager App">
+          <div class="project-thumb"><img loading="lazy" src="images/task.jpg" alt="Task manager" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Tasks</text></svg>'"></div>
+          <div class="project-title">Task Manager App</div>
+          <div class="project-desc">CRUD task manager with localStorage and nice UI.</div>
+          <div class="project-tags"><span>JS</span><span>LocalStorage</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Task Manager" data-desc="CRUD task manager with localStorage." data-link="https://github.com/masood-muneer/task-manager">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/task-manager" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 29 -->
+        <article class="project-card" data-type="cpp" data-name="Algorithm Visualizer">
+          <div class="project-thumb"><img loading="lazy" src="images/alg.jpg" alt="Algorithm visualizer" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Algo</text></svg>'"></div>
+          <div class="project-title">Algorithm Visualizer</div>
+          <div class="project-desc">Visualizes common algorithms for educational purposes.</div>
+          <div class="project-tags"><span>Algorithms</span><span>Education</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Algorithm Visualizer" data-desc="Visualizes sorting and searching algorithms." data-link="https://github.com/masood-muneer/algorithm-visualizer">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/algorithm-visualizer" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 30 -->
+        <article class="project-card" data-type="python devops" data-name="Auto Deploy Script">
+          <div class="project-thumb"><img loading="lazy" src="images/deploy.jpg" alt="Auto deploy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Deploy</text></svg>'"></div>
+          <div class="project-title">Auto Deploy Script</div>
+          <div class="project-desc">Deployment helper script pulling latest changes and safely restarting services.</div>
+          <div class="project-tags"><span>Deployment</span><span>Python</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Auto Deploy Script" data-desc="Deploy helper script." data-link="https://github.com/masood-muneer/auto-deploy">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/auto-deploy" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 31 -->
+        <article class="project-card" data-type="web" data-name="Utility Scripts">
+          <div class="project-thumb"><img loading="lazy" src="images/utils.jpg" alt="Utilities" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Utils</text></svg>'"></div>
+          <div class="project-title">Utility Scripts</div>
+          <div class="project-desc">Small helper scripts for daily sysadmin tasks (backups, reports).</div>
+          <div class="project-tags"><span>Scripts</span><span>Automation</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Utility Scripts" data-desc="Helper scripts for sysadmin tasks." data-link="https://github.com/masood-muneer/utils">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/utils" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 32 -->
+        <article class="project-card" data-type="web" data-name="Portfolio Enhancements">
+          <div class="project-thumb"><img loading="lazy" src="images/enhance.jpg" alt="Enhancements" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Enhance</text></svg>'"></div>
+          <div class="project-title">Portfolio Enhancements</div>
+          <div class="project-desc">Experiments with layout, animations and accessibility improvements.</div>
+          <div class="project-tags"><span>Accessibility</span><span>Design</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Portfolio Enhancements" data-desc="Improvements to layout and animations." data-link="https://github.com/masood-muneer/portfolio-enhance">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/portfolio-enhance" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 33 -->
+        <article class="project-card" data-type="python" data-name="Data Cleaner">
+          <div class="project-thumb"><img loading="lazy" src="images/cleaner.jpg" alt="Data cleaner" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Cleaner</text></svg>'"></div>
+          <div class="project-title">Data Cleaner</div>
+          <div class="project-desc">Python utilities to clean and normalize CSV and log datasets.</div>
+          <div class="project-tags"><span>Python</span><span>Data</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Data Cleaner" data-desc="CSV & log cleaning utilities." data-link="https://github.com/masood-muneer/data-cleaner">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/data-cleaner" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 34 -->
+        <article class="project-card" data-type="web" data-name="Micro Frontend Example">
+          <div class="project-thumb"><img loading="lazy" src="images/micro.jpg" alt="Micro frontend" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Micro</text></svg>'"></div>
+          <div class="project-title">Micro Frontend Example</div>
+          <div class="project-desc">Small micro-frontend architecture demo for modular deployments.</div>
+          <div class="project-tags"><span>Frontend</span><span>Architecture</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Micro Frontend" data-desc="Micro frontend demo." data-link="https://github.com/masood-muneer/micro-frontend">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/micro-frontend" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 35 -->
+        <article class="project-card" data-type="devops" data-name="Server Hardening Scripts">
+          <div class="project-thumb"><img loading="lazy" src="images/hardening.jpg" alt="Hardening" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Harden</text></svg>'"></div>
+          <div class="project-title">Server Hardening Scripts</div>
+          <div class="project-desc">Bash scripts to apply security best-practices to servers.</div>
+          <div class="project-tags"><span>Bash</span><span>Security</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Hardening Scripts" data-desc="Automated hardening scripts." data-link="https://github.com/masood-muneer/hardening-scripts">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/hardening-scripts" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 36 -->
+        <article class="project-card" data-type="web" data-name="UI Component Library">
+          <div class="project-thumb"><img loading="lazy" src="images/ui.jpg" alt="UI components" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>UI</text></svg>'"></div>
+          <div class="project-title">UI Component Library</div>
+          <div class="project-desc">Reusable UI components and small design system for dashboards and forms.</div>
+          <div class="project-tags"><span>UI</span><span>Components</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="UI Component Library" data-desc="Reusable UI components." data-link="https://github.com/masood-muneer/ui-library">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/ui-library" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 37 -->
+        <article class="project-card" data-type="python" data-name="CSV Toolkit">
+          <div class="project-thumb"><img loading="lazy" src="images/csv.jpg" alt="CSV toolkit" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>CSV</text></svg>'"></div>
+          <div class="project-title">CSV Toolkit</div>
+          <div class="project-desc">Small CLI tools to query and transform CSV files quickly.</div>
+          <div class="project-tags"><span>Python</span><span>CLI</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="CSV Toolkit" data-desc="CLI tools for CSV processing." data-link="https://github.com/masood-muneer/csv-toolkit">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/csv-toolkit" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 38 -->
+        <article class="project-card" data-type="web" data-name="Accessibility Checks">
+          <div class="project-thumb"><img loading="lazy" src="images/a11y.jpg" alt="Accessibility" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>A11Y</text></svg>'"></div>
+          <div class="project-title">Accessibility Checks</div>
+          <div class="project-desc">Scripts and checks to help improve accessibility of web pages (contrast, labels).</div>
+          <div class="project-tags"><span>Accessibility</span><span>Tools</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Accessibility Checks" data-desc="Tools to check accessibility." data-link="https://github.com/masood-muneer/accessibility-checks">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/accessibility-checks" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 39 -->
+        <article class="project-card" data-type="web" data-name="Performance Tricks">
+          <div class="project-thumb"><img loading="lazy" src="images/perf.jpg" alt="Performance tricks" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Perf</text></svg>'"></div>
+          <div class="project-title">Performance Tricks</div>
+          <div class="project-desc">Collection of micro-optimizations for web and backend systems.</div>
+          <div class="project-tags"><span>Performance</span><span>Tips</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Performance Tricks" data-desc="Micro-optimizations for apps." data-link="https://github.com/masood-muneer/performance-tricks">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/performance-tricks" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <!-- 40 -->
+        <article class="project-card" data-type="web" data-name="Experimental UI">
+          <div class="project-thumb"><img loading="lazy" src="images/experimental.jpg" alt="Experimental UI" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22140%22><rect width=%22320%22 height=%22140%22 fill=%22%230b1220%22/><text x=%22160%22 y=%2275%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%239fb6c4%22>Experimental</text></svg>'"></div>
+          <div class="project-title">Experimental UI</div>
+          <div class="project-desc">Playground for UI experiments — interactions, transitions and micro-animations.</div>
+          <div class="project-tags"><span>UI</span><span>Animation</span></div>
+          <div class="project-actions">
+            <button class="small-btn" data-action="preview" data-title="Experimental UI" data-desc="UI experiments and transitions." data-link="https://github.com/masood-muneer/experimental-ui">Preview</button>
+            <a class="small-btn" href="https://github.com/masood-muneer/experimental-ui" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="page" aria-labelledby="testTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="testTitle">Testimonials</h3>
+        <p class="muted">Feedback from collaborators & peers</p>
+      </div>
+
+      <div class="testimonials">
+        <div class="testimonial card">
+          <div class="who">Team Lead — <span class="muted">Project X</span></div>
+          <div class="what">"Masood delivered the logging and monitoring stack on time and improved system observability significantly."</div>
+        </div>
+
+        <div class="testimonial card">
+          <div class="who">Instructor — <span class="muted">University</span></div>
+          <div class="what">"An attentive student who understands systems deeply and writes clean, maintainable code."</div>
+        </div>
+
+        <div class="testimonial card">
+          <div class="who">Peer — <span class="muted">Hackathon</span></div>
+          <div class="what">"Great collaborator — quick in debugging and thoughtful about security trade-offs."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG PREVIEW -->
+  <section id="blog" class="page" aria-labelledby="blogTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="blogTitle">Writing & Notes</h3>
+        <p class="muted">Short posts and lessons learned</p>
+      </div>
+
+      <div class="blog-grid">
+        <article class="post card">
+          <h4>Building a small SIEM for practice</h4>
+          <div class="muted">Lessons from configuring ELK, beats and dashboards.</div>
+        </article>
+
+        <article class="post card">
+          <h4>Automating backups with Python</h4>
+          <div class="muted">How I handle rotation and remote sync in scripts.</div>
+        </article>
+
+        <article class="post card">
+          <h4>Optimizing Docker images</h4>
+          <div class="muted">Tips to shrink images and speed up builds.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-title">
+        <h3 id="contactTitle">Contact</h3>
+        <p class="muted">Get in touch — open to freelance & remote roles</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="card contact-form">
+            <form id="contactForm" novalidate>
+              <div class="form-row" style="display:flex;gap:12px;flex-wrap:wrap">
+                <div class="form-control" style="flex:1;min-width:160px">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Your full name" required>
+                </div>
+                <div class="form-control" style="flex:1;min-width:160px">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-control">
+                <label for="subject">Subject</label>
+                <input id="subject" type="text" placeholder="Short subject" required>
+              </div>
+
+              <div class="form-control">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Tell me about your project or question" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                <div id="formMsg" class="muted" style="font-size:13px;margin-left:8px"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4 style="margin:0">Contact Info</h4>
+            <div style="height:8px"></div>
+            <div class="muted" style="font-size:13px">
+              <strong>Email:</strong> <a href="mailto:masoodmuneer0@gmail.com">masoodmuneer0@gmail.com</a><br>
+              <strong>Phone:</strong> <a href="tel:+923097703013">+92 309 7703013</a><br>
+              <strong>WhatsApp:</strong> <a href="https://wa.me/923097703013" target="_blank" rel="noopener">+92 309 7703013</a><br>
+              <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/muhammad-masood-855810361/" target="_blank" rel="noopener">Muhammad Masood</a><br>
+              <strong>GitHub:</strong> <a href="https://github.com/masood-muneer" target="_blank" rel="noopener">masood-muneer</a>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="muted" style="font-size:13px">
+              Prefer direct email? Use <code>mailto:masoodmuneer0@gmail.com?subject=Hi%20Masood</code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="muted">© <span id="year"></span> — Masood Muneer • Built with passion • <a href="resume.pdf" style="color:var(--accent)">Download Resume</a></div>
+    </div>
+  </footer>
+
+  <!-- PROJECT PREVIEW MODAL -->
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close preview"><i class="fas fa-times"></i></button>
+      <div id="modalContent">
+        <h3 id="modalTitle">Project Title</h3>
+        <p id="modalDesc" class="muted">Project description</p>
+        <div style="height:12px"></div>
+        <a id="modalLink" class="btn ghost" href="#" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Open on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // ========================================================================
+  // BASIC INTERACTIVITY & BEHAVIOR
+  // ========================================================================
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger?.addEventListener('click', () => {
+    if(navLinks.style.display === 'flex'){ navLinks.style.display = ''; }
+    else { navLinks.style.display = 'flex'; navLinks.style.flexDirection = 'column'; navLinks.style.position = 'absolute'; navLinks.style.right = '20px'; navLinks.style.top = '64px'; navLinks.style.background = 'linear-gradient(180deg, rgba(6,11,20,0.95), rgba(6,11,20,0.95))'; navLinks.style.padding = '8px'; navLinks.style.borderRadius = '10px'; }
+  });
+
+  // Smooth in-page scrolling
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      const href = this.getAttribute('href');
+      if(href.length>1 && document.querySelector(href)){
+        e.preventDefault();
+        const target = document.querySelector(href);
+        const top = target.getBoundingClientRect().top + window.pageYOffset - 72;
+        window.scrollTo({top,behavior:'smooth'});
+        // Close mobile nav if open
+        if(window.innerWidth<780 && navLinks.style.display==='flex'){ navLinks.style.display=''; }
+      }
+    });
+  });
+
+  // PROJECT FILTERS
+  const chips = document.querySelectorAll('.chip');
+  const projectsGrid = document.getElementById('projectsGrid');
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+  function applyFilter(filter){
+    projectCards.forEach(card=>{
+      const types = (card.dataset.type||'').split(/\s+/);
+      const name = (card.dataset.name||'').toLowerCase();
+      if(filter==='all' || types.includes(filter) || name.includes(filter)){
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }   
+    });
+  }
+     

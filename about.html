@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Masood Muneer</title>
+  <meta name="description" content="About Masood - education, bio and career">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/2d323a629b.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand"><div>Masood</div><small>Muneer</small></div>
+      <nav>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html" class="cta">Contact</a>
+          <a href="assets/resume.pdf" class="btn" target="_blank"><i class="fas fa-file-pdf"></i> Resume</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page section-animate" id="aboutMain">
+    <div class="container">
+      <div class="section-title"><h3>About Me</h3><p class="muted">Who I am & what I care about</p></div>
+      <div class="about-grid">
+        <div>
+          <div class="card">
+            <h4>Hi — I'm Masood</h4>
+            <p class="muted">I graduated from Sir Syed CASE Institute of Technology with a Bachelor's in Computer Science.
+              My focus is system administration, security, and automation. I enjoy building practical, secure solutions and
+              learning new tools to improve reliability and performance.</p>
+
+            <div style="height:14px"></div>
+            <h4>What I enjoy building</h4>
+            <ul style="color:var(--muted)">
+              <li>Automated backup & deployment tooling</li>
+              <li>Containerized applications with robust logging</li>
+              <li>Small-scale SIEM & monitoring setups</li>
+              <li>Tools in Python and performance-critical C++ code</li>
+            </ul>
+
+            <div style="height:12px"></div>
+            <a class="btn primary" href="assets/resume.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Download Resume</a>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card">
+            <h4>Quick Facts</h4>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+              <div class="card" style="padding:12px;border-radius:10px;">
+                <div style="font-weight:800">37+</div>
+                <div class="muted" style="font-size:13px">GitHub Repos</div>
+              </div>
+              <div class="card" style="padding:12px;border-radius:10px;">
+                <div style="font-weight:800">5+</div>
+                <div class="muted" style="font-size:13px">Major Projects</div>
+              </div>
+              <div class="card" style="padding:12px;border-radius:10px;">
+                <div style="font-weight:800">Ongoing</div>
+                <div class="muted" style="font-size:13px">Learning</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin:0">Education</h4>
+          <div class="muted" style="font-size:13px">Sir Syed CASE Institute of Technology — Bachelor's in Computer Science</div>
+          <div style="height:12px"></div>
+
+          <div class="timeline">
+            <div class="item">
+              <div class="dot"></div>
+              <div>
+                <div style="font-weight:700">Bachelor’s in Computer Science</div>
+                <div class="muted meta" style="font-size:13px">Sir Syed CASE Institute of Technology</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="dot"></div>
+              <div>
+                <div style="font-weight:700">Master's Coursework</div>
+                <div class="muted meta" style="font-size:13px">Foundation University Islamabad (if applicable)</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+          <h4 style="margin:0">Certifications</h4>
+          <div class="muted" style="font-size:13px">None recorded — update when you add CEH, Cisco, or CompTIA certs.</div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="container muted center">© <span id="yearAbout"></span> • Masood Muneer</div></footer>
+
+  <script src="js/app.js"></script>
+  <script>document.getElementById('yearAbout').textContent = new Date().getFullYear();</script>
+</body>
+</html>

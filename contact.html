@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Masood Muneer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/2d323a629b.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand"><div>Masood</div><small>Muneer</small></div>
+      <nav>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="skills.html">Skills</a>
+          <a href="contact.html" class="cta">Contact</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="contactPage">
+    <div class="container">
+      <div class="section-title"><h3>Contact</h3><p class="muted">Let's talk — available for freelance & remote work</p></div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="card contact-form">
+            <form id="contactForm" novalidate>
+              <div class="form-row" style="display:flex;gap:12px">
+                <div style="flex:1" class="form-control">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Your full name" required>
+                </div>
+                <div style="flex:1" class="form-control">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-control">
+                <label for="subject">Subject</label>
+                <input id="subject" type="text" placeholder="Short subject" required>
+              </div>
+
+              <div class="form-control">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="How can I help?" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                <div id="formMsg" class="muted" style="font-size:13px"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4 style="margin:0">Contact Info</h4>
+            <div style="height:10px"></div>
+            <div class="muted" style="font-size:13px">
+              <strong>Email:</strong> <a href="mailto:masoodmuneer0@gmail.com">masoodmuneer0@gmail.com</a><br>
+              <strong>Phone:</strong> <a href="tel:+923097703013">+92 309 7703013</a><br>
+              <strong>WhatsApp:</strong> <a href="https://wa.me/923097703013" target="_blank">+92 309 7703013</a><br>
+              <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/muhammad-masood-855810361/" target="_blank">Muhammad Masood</a><br>
+              <strong>GitHub:</strong> <a href="https://github.com/masood-muneer" target="_blank">masood-muneer</a>
+            </div>
+            <div style="height:12px"></div>
+            <div class="muted" style="font-size:13px">
+              Pro tip: File a clear subject line so I can respond quickly.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer><div class="container muted center">© <span id="yearContact"></span> • Masood Muneer</div></footer>
+
+  <script src="app.js"></script>
+  <script>document.getElementById('yearContact').textContent = new Date().getFullYear();</script>
+</body>
+</html>
